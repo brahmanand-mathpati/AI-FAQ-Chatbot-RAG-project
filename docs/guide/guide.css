@@ -16,7 +16,7 @@ p, li { orphans: 2; widows: 2; text-wrap: pretty; }
 
 .cover { position: relative; height: 297mm; padding: 24mm 20mm 20mm; background: var(--leaf); overflow: hidden; break-after: page; }
 .cover .branch { position: absolute; top: -2mm; right: -104mm; width: 300mm; height: 300mm; }
-.brand { display: flex; align-items: center; gap: 8pt; font-weight: 600; margin: 0 0 40mm; }
+.brand { display: flex; align-items: center; gap: 8pt; font-weight: 600; margin: 0 0 25mm; }
 h1 { font-size: 50pt; line-height: .98; font-weight: 750; font-stretch: 94%; letter-spacing: -.03em; margin: 0 0 14pt; max-width: 105mm; }
 .lead { font-size: 14pt; line-height: 1.4; max-width: 92mm; margin-bottom: 18mm; }
 #contents { list-style: none; padding: 0; margin: 0; width: 100mm; }
@@ -74,3 +74,11 @@ figcaption { color: var(--soft); margin-top: 5pt; }
 dl { display: grid; grid-template-columns: 30mm 1fr; gap: 5pt 10pt; }
 dt { font-weight: 650; }
 dd { margin: 0; break-inside: avoid; }
+
+.versions td, .versions th { width: 34%; }
+.versions td:first-child, .versions th:first-child { width: 32%; }
+.note { background: var(--pale); border-radius: 5pt; padding: 8pt 11pt; break-inside: avoid; }
+code.bare { background: none; padding: 0; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; margin-top: 14pt; break-inside: avoid; }
+h3 + .steps { margin-top: 10pt; }
+p { break-inside: avoid; }

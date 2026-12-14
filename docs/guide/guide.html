@@ -11,7 +11,7 @@
   <img class="branch" src="../../web/static/branch.svg" alt="">
   <p class="brand"><img src="../../web/static/leaf.svg" alt="" width="28" height="28"> Neem Street Clinic demo</p>
   <h1>FAQ chatbot project guide</h1>
-  <p class="lead">What problem it solves, how to install and use it, how it works, and what we learned from testing it.</p>
+  <p class="lead">A chatbot that answers customers from a business's own documents. This guide shows how to install it, put it online, use it and change it.</p>
   <nav aria-label="Contents">
     <ol id="contents"></ol>
   </nav>
@@ -21,26 +21,45 @@
 <main>
 
 <section>
+<h2 id="start">Start here</h2>
+<p>A customer asks a question in their own words. The bot finds the answer in the business's documents, says it in one line, and shows the passage it came from. If the documents do not cover the question, it says "I don't know" and gives the phone number.</p>
+
+<figure class="small">
+  <img src="../images/answer.jpg" alt="The answer Rs 600 in large type, beside the clinic's fees document with the matching passage marked in yellow" width="1800" height="1082">
+  <figcaption>The answer on the left, the document it came from on the right.</figcaption>
+</figure>
+
+<p>The business in this demo, Neem Street Clinic in Pune, is made up. So are its prices, rules and phone number.</p>
+
+<h3>What do you want to do?</h3>
+<table>
+  <tr><th>I want to</th><th>Go to</th></tr>
+  <tr><td>Try it on my computer</td><td><a href="#install">Install it on your computer</a></td></tr>
+  <tr><td>Give people a link to it</td><td><a href="#online">Put it online</a></td></tr>
+  <tr><td>Change a price or a rule</td><td><a href="#use">Use it</a>, under "As the manager"</td></tr>
+  <tr><td>Use it for my own business or a client</td><td><a href="#change">Change it for another business</a></td></tr>
+  <tr><td>Explain it to a client or in an interview</td><td><a href="#problem">The problem and the goal</a>, then <a href="#how">How an answer is made</a> and <a href="#results">Test results and cost</a></td></tr>
+  <tr><td>Fix an error</td><td><a href="#help">If something goes wrong</a></td></tr>
+</table>
+<p>The code is at <a href="https://github.com/brahmanand-mathpati/AI-FAQ-Chatbot-RAG-project">github.com/brahmanand-mathpati/AI-FAQ-Chatbot-RAG-project</a>.</p>
+</section>
+
+<section>
 <h2 id="problem">The problem and the goal</h2>
-
-<p>Small businesses answer the same questions every day. What does a visit cost? Are you open on Saturday? What happens if I cancel? Staff answer them by phone, email and WhatsApp. Replies are slow, and two people may give two different answers.</p>
-
-<p>An ordinary AI chatbot does not fix this, because it can make up a price or a rule and sound sure about it. For a clinic, a confident wrong answer is worse than no answer.</p>
-
-<p class="key">So the goal is a chatbot that answers <mark>only from the business's own documents</mark>, shows where each answer came from, and says "I don't know" when the documents do not cover the question.</p>
-
+<p>Small businesses answer the same questions every day. What does a visit cost? Are you open on Saturday? What happens if I cancel? Staff answer by phone, email and WhatsApp. Replies are slow, and two people may give two different answers.</p>
+<p>An ordinary AI chatbot does not fix this. It can make up a price or a rule and sound sure about it. For a clinic, a confident wrong answer is worse than no answer.</p>
+<p class="key">The goal is a chatbot that answers <mark>only from the business's own documents</mark>, shows where each answer came from, and says "I don't know" when the documents do not cover the question.</p>
 <p>This way of building a chatbot is called RAG, short for retrieval-augmented generation. The bot first finds the right passage, then writes an answer from it.</p>
 
 <h3>Who it is for</h3>
 <table>
   <tr><th>Person</th><th>What they need</th></tr>
   <tr><td>Customer</td><td>A quick answer they can trust, or a phone number if the bot does not know</td></tr>
-  <tr><td>Manager</td><td>A simple way to change the documents when a price or rule changes</td></tr>
+  <tr><td>Manager</td><td>A simple way to update the documents when a price or rule changes</td></tr>
   <tr><td>Owner</td><td>Fewer repeat questions, a low monthly cost and no invented answers</td></tr>
 </table>
 
-<h3>What counts as done</h3>
-<p>These targets come from the project brief. The last column is the result of the final test, explained in <a href="#results">Test results and cost</a>.</p>
+<h3>Targets from the project brief, and the results</h3>
 <table class="keep">
   <tr><th>Target</th><th>How it is checked</th><th>Result</th></tr>
   <tr><td>At least 80% of answers correct</td><td>50 questions with known answers</td><td>50 of 50 correct</td></tr>
@@ -50,50 +69,38 @@
   <tr><td>Under USD 10 for 1,000 questions</td><td>Words sent and received, at the provider's price</td><td>Free tier: 0. Paid: about USD 1</td></tr>
 </table>
 <p>The brief also hopes for 40% less staff time on repeat questions within a month. Only a real client can measure that, so it is not tested here.</p>
-
 </section>
 
 <section>
-<h2 id="result">What was built</h2>
-<p>The business in this demo, Neem Street Clinic in Pune, is made up. So are its prices, rules and phone number.</p>
-<ul>
-  <li><b>Chat page</b> for computers, tablets and phones.</li>
-  <li><b>Normal conversation.</b> It replies to greetings, thanks, a bad day or a request for a joke. It still gives no facts without a document.</li>
-  <li><b>Staff page</b> to add, replace and remove documents, and to see which questions the bot could not answer.</li>
-  <li><b>Website widget.</b> One line of code puts the chat on the business's own website.</li>
-  <li><b>Tests.</b> A 70-question test with a written report, and 62 small automatic checks of the code.</li>
-</ul>
-<figure class="small">
-  <img src="../images/home.jpg" alt="The first screen: the headline Ask before you visit, a question box, and six common questions" width="1800" height="1082">
-  <figcaption>The first screen. The question box is the main thing on the page.</figcaption>
-</figure>
-<figure class="small">
-  <img src="../images/answer.jpg" alt="The answer Rs 600 in large type, beside the clinic's fees document with the matching passage marked in yellow" width="1800" height="1082">
-  <figcaption>An answer. The short version is very large, and the passage it came from is marked in the document beside it.</figcaption>
-</figure>
-</section>
-
-<section>
-<h2 id="tools">Tools used</h2>
-<p>All of these are free to use. None of them needs a graphics card.</p>
-<table class="tools">
-  <tr><th>Tool</th><th>What it does here</th><th>Why this one</th></tr>
-  <tr><td>Python 3.12</td><td>The language the bot is written in</td><td>Most AI and document tools support it</td></tr>
-  <tr><td>FastAPI and Uvicorn</td><td>The web server behind the pages</td><td>Small and fast, and gives full control over how the pages look</td></tr>
-  <tr><td>Groq</td><td>Runs the AI model that writes answers, gpt-oss-120b. A smaller one, gpt-oss-20b, handles small talk and steps in when the first has reached its daily limit</td><td>Free tier, quick replies, and it can be made to answer in a fixed format</td></tr>
-  <tr><td>FastEmbed</td><td>Runs two small search models on your own computer</td><td>Free, and works without a graphics card</td></tr>
-  <tr><td>FAISS</td><td>Stores the passages so they can be searched by meaning</td><td>Two small files on disk, no database to look after</td></tr>
-  <tr><td>pypdf, python-docx, openpyxl, Beautiful Soup</td><td>Read PDF, Word, Excel and web pages</td><td>Well-known readers, one for each type of file</td></tr>
-  <tr><td>HTML, CSS and JavaScript</td><td>The chat page, staff page and widget</td><td>No framework to install or keep up to date</td></tr>
-  <tr><td>pytest</td><td>Runs the automatic checks</td><td>The usual choice for Python</td></tr>
-  <tr><td>Git</td><td>Keeps the history of every change</td><td>Prompts are kept in files too, so changes to them are tracked like code</td></tr>
+<h2 id="result">What you get</h2>
+<p>There are two ways to run the same bot. Choose by what you need.</p>
+<table class="versions keep">
+  <tr><th></th><th>Full website</th><th>Streamlit page</th></tr>
+  <tr><td>Chat, small talk and emergency replies</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>Source of each answer</td><td>The document opens beside the answer, with the passage marked</td><td>The passage opens under the answer</td></tr>
+  <tr><td>Staff page to change documents</td><td>Yes</td><td>No. Change them on GitHub</td></tr>
+  <tr><td>Yes and No votes</td><td>Yes</td><td>No</td></tr>
+  <tr><td>Chat inside another website</td><td>Yes, with one line of code</td><td>No</td></tr>
+  <tr><td>Free place to run it online</td><td>Render</td><td>Streamlit Community Cloud</td></tr>
+  <tr><td>Main file</td><td><code>faqbot/server.py</code></td><td><code>streamlit_app.py</code></td></tr>
+  <tr><td>Best for</td><td>A real client</td><td>A quick demo link</td></tr>
 </table>
-<p>The exact version of each package is in <code>requirements.txt</code>. Google Gemini can be used in place of Groq: put its key in the settings file.</p>
+<p>The project also has a 70-question test with a written report, and 68 small automatic checks of the code.</p>
+<div class="pair">
+  <figure>
+    <img src="../images/home.jpg" alt="The first screen of the full website: the headline Ask before you visit, a question box, and six common questions" width="1800" height="1082">
+    <figcaption>The full website</figcaption>
+  </figure>
+  <figure>
+    <img src="../images/streamlit.jpg" alt="The first screen of the Streamlit page: the same headline, question box and common questions in a simpler layout" width="1800" height="1080">
+    <figcaption>The Streamlit page</figcaption>
+  </figure>
+</div>
 </section>
 
 <section>
-<h2 id="install">Install it</h2>
-<p>You need a Windows, Mac or Linux computer with about 1 GB of free memory, an internet connection, and 10 to 15 minutes. The steps below are for Windows. The Mac and Linux differences are at the end.</p>
+<h2 id="install">Install it on your computer</h2>
+<p>You need a Windows, Mac or Linux computer with about 1 GB of free memory, an internet connection, and 10 to 15 minutes. These steps are for Windows. The Mac and Linux differences are at the end.</p>
 
 <ol class="steps">
   <li>
@@ -102,13 +109,13 @@
   </li>
   <li>
     <h3>Open PowerShell in the project folder</h3>
-    <p>Open the folder in File Explorer, click the address bar, type <code>powershell</code> and press Enter. Run every command below in this window.</p>
+    <p>If you do not have the folder yet, open the GitHub page, press <b>Code</b>, then <b>Download ZIP</b>, and unpack it. Open the folder in File Explorer, click the address bar, type <code>powershell</code> and press Enter. Run every command below in this window.</p>
   </li>
   <li>
-    <h3>Create a separate place for the project's packages, and install them</h3>
+    <h3>Install the project's packages</h3>
     <pre>py -3.12 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt</pre>
-    <p>The second command takes two or three minutes.</p>
+    <p>The first command makes a separate place for the packages. The second fills it and takes a few minutes.</p>
   </li>
   <li>
     <h3>Make your settings file</h3>
@@ -117,24 +124,71 @@ notepad .env</pre>
     <p>Get a free key from <a href="https://console.groq.com/keys">console.groq.com/keys</a>: sign in, press <b>Create API Key</b> and copy it. In Notepad, fill in these two lines and save the file:</p>
     <pre>GROQ_API_KEY=paste your key here
 ADMIN_TOKEN=choose a password for the staff page</pre>
-    <p>Treat this file like a password. Do not send it to anyone or put it on GitHub. Git is already told to ignore it.</p>
+    <p>Keep this file private, like a password. Git is already told to ignore it. Without a key the bot still runs, but it shows the matching passage word for word instead of writing an answer.</p>
   </li>
   <li>
     <h3>Start the bot</h3>
     <pre>.venv\Scripts\python -m faqbot.server</pre>
-    <p>The first start downloads two search models, about 150 MB, so it takes a minute or more. Warnings about the "HF Hub" are normal. The bot is ready when you see <code>Uvicorn running on http://127.0.0.1:8000</code>. Open <b>http://localhost:8000</b> in your browser.</p>
+    <p>The first start downloads two search models, about 150 MB, so it takes a minute or more. Warnings about the "HF Hub" are normal. When you see <code>Uvicorn running on http://127.0.0.1:8000</code>, open <b>http://localhost:8000</b> in your browser.</p>
     <p>Keep the PowerShell window open while you use the bot. Press <b>Ctrl+C</b> in it to stop.</p>
   </li>
 </ol>
 
-<h3>Next time</h3>
-<p>Only step 2 and step 5 are needed.</p>
+<p><b>Next time</b> you need only steps 2 and 5.</p>
+<p><b>To see the Streamlit page instead,</b> use this command in step 5. It opens your browser by itself.</p>
+<pre>.venv\Scripts\python -m streamlit run streamlit_app.py</pre>
+<p><b>On a Mac or Linux,</b> use <code>python3.12 -m venv .venv</code>, then write <code>.venv/bin/python</code> wherever this guide says <code>.venv\Scripts\python</code>. Use <code>cp</code> instead of <code>copy</code>, and any text editor instead of <code>notepad</code>. The bot was tested on Windows and Linux, not on a Mac.</p>
+</section>
 
-<h3>On a Mac or Linux</h3>
-<p>Use <code>python3.12 -m venv .venv</code>, then write <code>.venv/bin/python</code> wherever this guide says <code>.venv\Scripts\python</code>. Use <code>cp</code> instead of <code>copy</code>, and any text editor instead of <code>notepad</code>. These steps were tested on Windows only.</p>
+<section class="new">
+<h2 id="online">Put it online</h2>
+<p>On your computer, only you can open the bot. To give other people a link, put it on a host. Both hosts below have a free plan and take the code straight from GitHub. You need a GitHub account with the project in it, and your Groq key.</p>
 
-<h3>Without an AI key</h3>
-<p>The bot also runs with no key. It then shows the best matching passage word for word instead of writing an answer.</p>
+<h3>Streamlit Community Cloud: the quickest</h3>
+<ol class="steps">
+  <li>
+    <h3>Create the app</h3>
+    <p>Go to <a href="https://share.streamlit.io">share.streamlit.io</a>, sign in with GitHub, press <b>Create app</b>, then <b>Yup, I have an app</b>.</p>
+  </li>
+  <li>
+    <h3>Fill in three boxes</h3>
+    <table>
+      <tr><th>Box</th><th>What to type</th></tr>
+      <tr><td>Repository</td><td><code>brahmanand-mathpati/AI-FAQ-Chatbot-RAG-project</code></td></tr>
+      <tr><td>Branch</td><td><code>main</code></td></tr>
+      <tr><td>Main file path</td><td><mark><code class="bare">streamlit_app.py</code></mark></td></tr>
+    </table>
+  </li>
+  <li>
+    <h3>Add your key</h3>
+    <p>Open <b>Advanced settings</b>, choose Python 3.12, and type this line in <b>Secrets</b>. Keep the quotes.</p>
+    <pre>GROQ_API_KEY = "paste your key here"</pre>
+  </li>
+  <li>
+    <h3>Deploy</h3>
+    <p>Press <b>Save</b>, then <b>Deploy</b>, and wait. The first time takes a few minutes, because Streamlit installs the packages and the bot downloads its search models. Then ask the first question on the page. If you see "Rs 600", it works.</p>
+  </li>
+</ol>
+<p class="note"><b>"Error running app"?</b> The usual reason is the main file path. <code>faqbot/server.py</code> cannot work there, because it starts a web server and is not a Streamlit page. The main file of an existing app cannot be changed, so delete the app and create it again with <code>streamlit_app.py</code>.</p>
+
+<h3>Render: the full website</h3>
+<ol>
+  <li>Go to <a href="https://dashboard.render.com">dashboard.render.com</a>, press <b>New</b>, then <b>Web Service</b>, and connect the GitHub repository. Render finds the <code>Dockerfile</code> by itself, so there is no main file to choose.</li>
+  <li>Choose the <b>Free</b> plan.</li>
+  <li>Under <b>Environment Variables</b>, add <code>GROQ_API_KEY</code> and <code>ADMIN_TOKEN</code>.</li>
+  <li>Deploy, then open the address Render gives you. The staff page is at the same address with <code>/staff</code> at the end.</li>
+</ol>
+<p>Any other host that accepts a <code>Dockerfile</code> works too.</p>
+
+<h3>What to expect from a free plan</h3>
+<table class="versions keep">
+  <tr><th></th><th>Streamlit</th><th>Render</th></tr>
+  <tr><td>Sleeps when nobody visits</td><td>After 12 hours</td><td>After 15 minutes. It takes about a minute to wake</td></tr>
+  <tr><td>Time for one answer, in our test with similar limits</td><td>About 1.5 seconds with half a processor. Streamlit may give less when it is busy</td><td>6 to 7 seconds</td></tr>
+  <tr><td>Memory the bot uses</td><td>About 420 MB of at least 690</td><td>About 400 MB of 512</td></tr>
+  <tr><td>Files added while it runs</td><td colspan="2">Lost at the next restart. Put new documents in the <code>documents</code> folder and push them to GitHub</td></tr>
+</table>
+<p>The plan limits come from each company's own pages, read in December 2026. The tests were run on our own computer with the same limits, not on their servers.</p>
 </section>
 
 <section>
@@ -142,9 +196,8 @@ ADMIN_TOKEN=choose a password for the staff page</pre>
 
 <h3>As a customer</h3>
 <ol>
-  <li>Open http://localhost:8000.</li>
   <li>Type a question, or press one of the common questions.</li>
-  <li>Read the short answer, then press the yellow number to see the passage it came from.</li>
+  <li>Read the short answer. To see where it came from, press the yellow number on the website, or the document name on the Streamlit page.</li>
   <li>Ask a follow-up such as "and for a child?". The bot remembers what you were talking about.</li>
 </ol>
 <table>
@@ -157,15 +210,16 @@ ADMIN_TOKEN=choose a password for the staff page</pre>
 </table>
 
 <h3>As the manager</h3>
-<figure>
-  <img src="../images/staff.jpg" alt="The staff page: the list of documents with Remove buttons, votes from visitors, the last test and this month's usage" width="1800" height="1082">
-  <figcaption>The staff page, with sample votes and questions.</figcaption>
-</figure>
+<p>The staff page belongs to the full website.</p>
 <ol>
   <li>Open http://localhost:8000/staff and type the password you chose for <code>ADMIN_TOKEN</code>.</li>
   <li>Press <b>Choose File</b>, pick the document, then press <b>Add document</b>.</li>
   <li>Wait for "The bot can use it now", then ask the bot about the change to check it.</li>
 </ol>
+<figure class="small">
+  <img src="../images/staff.jpg" alt="The staff page: the list of documents with Remove buttons, votes from visitors, the last test and this month's usage" width="1800" height="1082">
+  <figcaption>The staff page, with sample votes and questions.</figcaption>
+</figure>
 <p>To replace a document, give the new file <b>exactly the same name</b>. Otherwise the bot has both versions and may quote the old price.</p>
 <p>You can use PDF, Word, Excel, CSV, web pages, Markdown and text files. An Excel or CSV sheet needs one column called Question and one called Answer. A scanned photo saved as a PDF does not work, because it has no text in it.</p>
 <p>The page also lists the questions the bot could not answer. They are the best guide to what to add next.</p>
@@ -177,13 +231,14 @@ ADMIN_TOKEN=choose a password for the staff page</pre>
   <tr><td><code>.venv\Scripts\python -m faqbot.add_page https://www.example.com/faq</code></td><td>Copies one page from a website into the documents</td></tr>
 </table>
 
-<h3>On a website</h3>
+<h3>Inside another website</h3>
+<p>This needs the full website version, running online.</p>
 <ol class="keep">
-  <li>In <code>.env</code>, add the website's address: <code>ALLOWED_SITES=https://www.example.com</code>. Restart the bot.</li>
+  <li>In the bot's settings, add the website's address: <code>ALLOWED_SITES=https://www.example.com</code>. Restart the bot.</li>
   <li>Paste this line before the closing <code>&lt;/body&gt;</code> tag of the website:
     <pre>&lt;script src="https://your-bot-address/static/widget.js" data-label="Ask us" defer&gt;&lt;/script&gt;</pre></li>
 </ol>
-<p>Other websites cannot show the chat. See a working example at http://localhost:8000/widget-example.</p>
+<p>Websites that are not on the list cannot show the chat. See a working example at http://localhost:8000/widget-example.</p>
 </section>
 
 <section>
@@ -202,7 +257,7 @@ ADMIN_TOKEN=choose a password for the staff page</pre>
       <aside>If the passages do not answer the question, the model must say so.</aside></li>
   <li><div><b>Checking</b><p>The bot's own code checks the answer. Every sentence needs a source, and every number must be in that source.</p></div>
       <aside>If a check fails, the answer is thrown away and the passage itself is shown.</aside></li>
-  <li class="end"><div><b>Answer</b><p>The customer sees the short answer, the full sentence, and the marked passage.</p></div></li>
+  <li class="end"><div><b>Answer</b><p>The customer sees the short answer, the full sentence, and where it came from.</p></div></li>
 </ol>
 
 <h3>One question, step by step</h3>
@@ -214,8 +269,28 @@ ADMIN_TOKEN=choose a password for the staff page</pre>
   <tr><td>Check</td><td>The only number is 600, and it is in the passage. The answer is shown.</td></tr>
 </table>
 
-<h3>How normal conversation works</h3>
+<h3>Normal conversation</h3>
 <p>Common small talk has ready replies. For anything else the documents cannot answer, a smaller AI model decides whether the person is only chatting. If so, it writes one or two friendly sentences. Those sentences have no document behind them, so the code drops any reply that contains a number or mentions the clinic, its staff or its prices.</p>
+</section>
+
+<section>
+<h2 id="tools">Tools used</h2>
+<p>All of these are free to use. None of them needs a graphics card.</p>
+<table class="tools">
+  <tr><th>Tool</th><th>What it does here</th><th>Why this one</th></tr>
+  <tr><td>Python 3.12</td><td>The language the bot is written in</td><td>Most AI and document tools support it</td></tr>
+  <tr><td>Groq</td><td>Runs the AI model that writes answers, gpt-oss-120b. A smaller one, gpt-oss-20b, handles small talk and steps in when the first has reached its daily limit</td><td>Free tier, quick replies, and it can be made to answer in a fixed format</td></tr>
+  <tr><td>FastEmbed</td><td>Runs two small search models on the bot's own computer</td><td>Free, and works without a graphics card</td></tr>
+  <tr><td>FAISS</td><td>Stores the passages so they can be searched by meaning</td><td>Two small files on disk, no database to look after</td></tr>
+  <tr><td>pypdf, python-docx, openpyxl, Beautiful Soup</td><td>Read PDF, Word, Excel and web pages</td><td>Well-known readers, one for each type of file</td></tr>
+  <tr><td>FastAPI and Uvicorn</td><td>The web server behind the full website</td><td>Small and fast, and gives full control over how the pages look</td></tr>
+  <tr><td>HTML, CSS and JavaScript</td><td>The chat page, staff page and widget</td><td>No framework to install or keep up to date</td></tr>
+  <tr><td>Streamlit</td><td>The second, simpler chat page</td><td>Free hosting that needs only one Python file</td></tr>
+  <tr><td>Docker</td><td>Packs the full website so any host can run it</td><td>The same package works on Render, other hosts and your own computer</td></tr>
+  <tr><td>pytest</td><td>Runs the automatic checks</td><td>The usual choice for Python</td></tr>
+  <tr><td>Git and GitHub</td><td>Keep the history of every change</td><td>The instructions for the AI are files too, so changes to them are tracked like code</td></tr>
+</table>
+<p>The exact version of each package is in <code>requirements.txt</code>. Google Gemini can be used in place of Groq: put its key in the settings file.</p>
 </section>
 
 <section>
@@ -229,18 +304,19 @@ ADMIN_TOKEN=choose a password for the staff page</pre>
   <li><b>Designed the pages</b> after studying well-made AI search, health and finance websites.</li>
   <li><b>Tested with the live model,</b> fixed what failed and tested again.</li>
   <li><b>Added what was missing:</b> Excel question sheets, the website widget, votes and normal conversation.</li>
+  <li><b>Made it ready to go online:</b> a <code>Dockerfile</code> for the website and a Streamlit page.</li>
 </ol>
 
 <h3>Main decisions, and why</h3>
 <table>
   <tr><th>Decision</th><th>Reason</th></tr>
   <tr><td>Plain Python, not LangChain</td><td>The whole answer flow is one file of about 375 lines. Each step can be read and tested on its own.</td></tr>
-  <tr><td>Search runs on your own computer</td><td>It is free, has no daily limit, and keeps working if the AI service is down.</td></tr>
+  <tr><td>Search runs beside the bot, not at an AI company</td><td>It is free, has no daily limit, and keeps working if the AI service is down.</td></tr>
   <tr><td>Word search and meaning search together</td><td>Word search is good at exact names such as "UPI". Meaning search is good at questions asked in other words.</td></tr>
   <tr><td>Code checks the AI's answer</td><td>Telling a model "do not invent numbers" is a request. A check in code is a rule.</td></tr>
-  <tr><td>The document is always shown beside the answer</td><td>The code cannot catch every wrong wording, so the customer can see the original.</td></tr>
-  <tr><td>Emergency rules do not use AI</td><td>They must work every time, even with no internet connection to the AI service.</td></tr>
-  <tr><td>Own web pages, not Streamlit</td><td>Streamlit pages all look alike, and the chat also had to fit inside other websites.</td></tr>
+  <tr><td>The source is always offered with the answer</td><td>The code cannot catch every wrong wording, so the customer can see the original.</td></tr>
+  <tr><td>Emergency rules do not use AI</td><td>They must work every time, even when the AI service cannot be reached.</td></tr>
+  <tr><td>Own web pages first, Streamlit second</td><td>The chat had to fit inside other websites and show the document beside the answer. The Streamlit page was added later, for free hosting.</td></tr>
 </table>
 
 <h3>Problems found, and how they were fixed</h3>
@@ -249,34 +325,13 @@ ADMIN_TOKEN=choose a password for the staff page</pre>
   <tr><td>The bot said cancelling 2 hours before a visit is free. It costs Rs 200. The model read "free up to 4 hours before" the wrong way round, and better instructions did not help.</td><td>The code now gives the model the same rule in clearer words: "free at least 4 hours before". The document itself is not changed.</td></tr>
   <tr><td>The bot wrote "nine am" instead of "9 am". The number check looked only at digits, so it missed these.</td><td>The check now reads number words too.</td></tr>
   <tr><td>Asked about a clinic in another city, the bot said "We only have a clinic in Pune". No document says "only".</td><td>The instructions now forbid saying what the business does not have, unless a passage says it.</td></tr>
-  <tr><td>"What's up" got "I don't know".</td><td>Normal conversation was added, with its own checks.</td></tr>
   <tr><td>Small talk failed as soon as there was an earlier message. The model copied the style of its earlier replies and broke the fixed format.</td><td>Earlier messages are now sent as one block of text, and a broken reply is tried once more.</td></tr>
   <tr><td>During testing the free daily limit ran out, and answers turned into long quotes.</td><td>A smaller model with its own daily limit now steps in. Its answers go through the same checks.</td></tr>
   <tr><td>"There is no point in living" was not recognised as a warning sign.</td><td>The fixed rules now cover it and give a free helpline number.</td></tr>
+  <tr><td>With the limits of a small host, each answer took 10 to 13 seconds. The search used 12 threads on half a processor.</td><td>Online it now uses one thread. Answers take about 1.5 seconds with the same limits.</td></tr>
+  <tr><td>Streamlit showed "Error running app", because the project had no Streamlit page.</td><td><code>streamlit_app.py</code> was added. It uses the same bot.</td></tr>
 </table>
-<p>The first full test with the live model got 38 of 50 right and answered 2 of the 20 traps. Most of the fixes above came from that test.</p>
-</section>
-
-<section>
-<h2 id="safety">Safety and privacy</h2>
-<ul>
-  <li><b>Emergencies:</b> the bot tells the person to call 108. Someone who may hurt themselves gets a kind reply and the free government helpline, Tele MANAS, 14416.</li>
-  <li><b>Advice:</b> it does not give medical, legal or financial advice.</li>
-  <li><b>It says it is a bot</b> under the question box, on every screen of the chat.</li>
-  <li><b>Questions are saved only if the visitor ticks the box.</b> Yes and No votes are kept without the question.</li>
-  <li><b>Questions do leave the computer.</b> The question and the matching passages go to the AI provider. Read its terms before you use real customer data. Google's free Gemini tier may use what you send to improve its products.</li>
-  <li><b>Keys are kept in <code>.env</code>,</b> which is never saved to Git.</li>
-  <li><b>"Ignore your instructions"</b> and similar messages are refused by a fixed rule.</li>
-</ul>
-
-<h3>Limits to know about</h3>
-<ul>
-  <li>The emergency rules look for certain English phrases. They are a safety net, not a medical service.</li>
-  <li>The check catches wrong numbers and missing sources. It does not catch every wrong sentence.</li>
-  <li>If two documents disagree, the bot may use either one. Keep each fact in one place.</li>
-  <li>The bot is in English. It has not been tested in other languages.</li>
-  <li>Groq's free tier allows about 160 answers a day from the main model. After that the smaller model takes over, and when that is used up too, the bot quotes passages.</li>
-</ul>
+<p>The first full test with the live model got 38 of 50 right and answered 2 of the 20 traps. Many of the fixes above came from that test.</p>
 </section>
 
 <section>
@@ -293,11 +348,33 @@ ADMIN_TOKEN=choose a password for the staff page</pre>
   <tr><th>Command</th><th>What it does</th></tr>
   <tr><td><code>.venv\Scripts\python -m tests.score</code></td><td>The 70-question test. It takes about 15 minutes, because the free tier limits how fast you can ask</td></tr>
   <tr><td><code>.venv\Scripts\python -m pip install -r requirements-dev.txt</code></td><td>Installs the tools for the next command. Needed once</td></tr>
-  <tr><td><code>.venv\Scripts\python -m pytest</code></td><td>62 automatic checks in about half a minute. No key needed</td></tr>
+  <tr><td><code>.venv\Scripts\python -m pytest</code></td><td>68 automatic checks in under a minute. No key needed</td></tr>
 </table>
 
 <h3>Cost</h3>
-<p>Groq's free tier costs nothing. On its paid tier, 1,000 questions cost about USD 1, well under the brief's limit of USD 10. One answer uses about 1,150 tokens. Search costs nothing because it runs on your own computer, and a server to put the bot online costs extra.</p>
+<p>Groq's free tier costs nothing. On its paid tier, 1,000 questions cost about USD 1, well under the brief's limit of USD 10. One answer uses about 1,150 tokens. Search costs nothing, because it runs beside the bot. Hosting is free on the two plans in <a href="#online">Put it online</a>. A server that never sleeps costs extra.</p>
+</section>
+
+<section>
+<h2 id="safety">Safety, privacy and limits</h2>
+<ul>
+  <li><b>Emergencies:</b> the bot tells the person to call 108. Someone who may hurt themselves gets a kind reply and the free government helpline, Tele MANAS, 14416.</li>
+  <li><b>Advice:</b> it does not give medical, legal or financial advice.</li>
+  <li><b>It says it is a bot</b> under the question box, on every screen of the chat.</li>
+  <li><b>Saved questions:</b> the website saves a question only if the visitor ticks the box, and keeps votes without the question. The Streamlit page saves no questions.</li>
+  <li><b>Questions do leave the computer.</b> The question and the matching passages go to the AI provider. Read its terms before you use real customer data. Google's free Gemini tier may use what you send to improve its products.</li>
+  <li><b>Your key</b> is kept in <code>.env</code> or in the host's settings, never in the code.</li>
+  <li><b>"Ignore your instructions"</b> and similar messages are refused by a fixed rule.</li>
+</ul>
+
+<h3>Limits to know about</h3>
+<ul>
+  <li>The emergency rules look for certain English phrases. They are a safety net, not a medical service.</li>
+  <li>The check catches wrong numbers and missing sources. It does not catch every wrong sentence.</li>
+  <li>If two documents disagree, the bot may use either one. Keep each fact in one place.</li>
+  <li>The bot is in English. It has not been tested in other languages.</li>
+  <li>Groq's free tier allows about 160 answers a day from the main model. After that the smaller model takes over, and when that is used up too, the bot quotes passages.</li>
+</ul>
 </section>
 
 <section>
@@ -305,13 +382,11 @@ ADMIN_TOKEN=choose a password for the staff page</pre>
 <ol>
   <li>Edit <code>business.json</code>: name, phone, email, opening hours, holidays, common questions, and the emergency and helpline numbers for your country.</li>
   <li>Replace the files in <code>documents</code>, then run <code>.venv\Scripts\python -m faqbot.search</code>.</li>
-  <li>Change the headline in <code>web/index.html</code> and the colours at the top of <code>web/static/style.css</code>.</li>
+  <li>Change the headline and the colours. For the website they are in <code>web/index.html</code> and at the top of <code>web/static/style.css</code>. For the Streamlit page they are in <code>streamlit_app.py</code> and <code>.streamlit/config.toml</code>.</li>
   <li>Read <code>faqbot/rules.py</code>. Its emergency and advice rules were written for a clinic.</li>
   <li>Write new questions in <code>tests/acceptance.json</code>, run the test, and show the client the result before going live.</li>
+  <li>Push the changes to GitHub. Both hosts then update the bot by themselves.</li>
 </ol>
-
-<h3>Putting it online</h3>
-<p>The bot runs on your computer now and is not on the internet. To put it online, use a host that accepts a <code>Dockerfile</code>, such as Render, and add <code>GROQ_API_KEY</code> and <code>ADMIN_TOKEN</code> in its settings. The bot needs about 400 MB of memory. The steps are in <code>README.md</code>. Free plans forget files added on the staff page. Streamlit's free hosting cannot run this kind of app, and Hugging Face now asks for a paid plan.</p>
 
 <h3>Where things are</h3>
 <table>
@@ -319,29 +394,48 @@ ADMIN_TOKEN=choose a password for the staff page</pre>
   <tr><td><code>business.json</code></td><td>Everything about the business</td></tr>
   <tr><td><code>documents</code></td><td>What the bot knows</td></tr>
   <tr><td><code>prompts</code></td><td>The instructions for the AI model, in plain English</td></tr>
-  <tr><td><code>faqbot</code></td><td>The program: <code>documents.py</code> reads files, <code>search.py</code> finds passages, <code>rules.py</code> has the fixed rules, <code>answer.py</code> writes and checks answers, <code>server.py</code> serves the pages</td></tr>
-  <tr><td><code>web</code></td><td>The chat page, staff page and widget</td></tr>
+  <tr><td><code>faqbot</code></td><td>The program: <code>documents.py</code> reads files, <code>search.py</code> finds passages, <code>rules.py</code> has the fixed rules, <code>answer.py</code> writes and checks answers, <code>server.py</code> serves the website</td></tr>
+  <tr><td><code>web</code></td><td>The website's chat page, staff page and widget</td></tr>
+  <tr><td><code>streamlit_app.py</code></td><td>The Streamlit page</td></tr>
+  <tr><td><code>Dockerfile</code></td><td>Instructions for hosts such as Render</td></tr>
   <tr><td><code>tests</code></td><td>The test questions and automatic checks</td></tr>
   <tr><td><code>docs</code></td><td>This guide, the test report, the staff guide and the list of what the bot refuses</td></tr>
-  <tr><td><code>.env</code></td><td>Your keys and password. Private</td></tr>
+  <tr><td><code>.env</code></td><td>Your keys and password. Private, and only on your computer</td></tr>
 </table>
 </section>
 
 <section>
 <h2 id="help">If something goes wrong</h2>
+<h3>On your computer</h3>
 <table>
   <tr><th>What you see</th><th>What to do</th></tr>
-  <tr><td>"py" is not recognised, or Python 3.12 is not found</td><td>Do step 1 of <a href="#install">Install it</a>, then open a new PowerShell window.</td></tr>
-  <tr><td>No module named faqbot</td><td>PowerShell is in the wrong folder. Do step 2 of <a href="#install">Install it</a> again.</td></tr>
+  <tr><td>"py" is not recognised, or Python 3.12 is not found</td><td>Do step 1 of <a href="#install">Install it on your computer</a>, then open a new PowerShell window.</td></tr>
+  <tr><td>No module named faqbot</td><td>PowerShell is in the wrong folder. Do step 2 of the installation again.</td></tr>
+  <tr><td>No module named streamlit</td><td>Run the second command of step 3 again. Streamlit was added to the list of packages later.</td></tr>
   <tr><td>Address already in use, or error 10048</td><td>The bot is already running in another window. Use that one, or close it first.</td></tr>
-  <tr><td>Answers are word-for-word passages</td><td>The AI model is not being used. Check <code>GROQ_API_KEY</code> in <code>.env</code> and restart. If the key is right, the free limits are used up for now.</td></tr>
   <tr><td>"has no model called", in the PowerShell window</td><td>The model named in <code>LLM_MODEL</code> no longer exists. The bot uses its usual model instead. Clear <code>LLM_MODEL</code> in <code>.env</code> to stop the message.</td></tr>
   <tr><td>"The staff page is switched off"</td><td>Set <code>ADMIN_TOKEN</code> in <code>.env</code> and restart the bot.</td></tr>
+</table>
+
+<h3>Online</h3>
+<table>
+  <tr><th>What you see</th><th>What to do</th></tr>
+  <tr><td>Streamlit: "Oh no. Error running app"</td><td>Check that the main file path is <code>streamlit_app.py</code>. If it is, press <b>Manage app</b> at the bottom right. The last lines there name the real error.</td></tr>
+  <tr><td>Streamlit: "No AI key is set"</td><td>Open the app's <b>Settings</b> from your list of apps or from <b>Manage app</b>, choose <b>Secrets</b>, and add the <code>GROQ_API_KEY</code> line with its quotes. Reload the page after a minute.</td></tr>
+  <tr><td>The page takes a minute to open</td><td>The app was asleep. This is normal on a free plan.</td></tr>
+  <tr><td>A document you added on the staff page is gone</td><td>Free plans forget new files. Put the file in <code>documents</code> and push it to GitHub.</td></tr>
+</table>
+
+<h3>In the answers</h3>
+<table>
+  <tr><th>What you see</th><th>What to do</th></tr>
+  <tr><td>Answers are word-for-word passages</td><td>The AI model is not being used. Check the <code>GROQ_API_KEY</code>. If the key is right, the free limits are used up for now.</td></tr>
   <tr><td>The bot gives an old price</td><td>Look for a second document that still has the old price, and remove it.</td></tr>
   <tr><td>"I don't know", but it is in a document</td><td>Put a clear heading above that topic, using the words customers use.</td></tr>
 </table>
 
-<h3>Settings in .env</h3>
+<h3>Settings</h3>
+<p>On your computer these are in <code>.env</code>. Online they are in the host's settings.</p>
 <table>
   <tr><th>Setting</th><th>What it does</th></tr>
   <tr><td><code>GROQ_API_KEY</code></td><td>Key for the AI model</td></tr>
@@ -356,10 +450,11 @@ ADMIN_TOKEN=choose a password for the staff page</pre>
 <dl>
   <dt>RAG</dt><dd>Finding the right text first, then having an AI model write the answer from it.</dd>
   <dt>Passage</dt><dd>A short piece of a document, usually the text under one heading.</dd>
-  <dt>Embedding</dt><dd>A list of numbers that stands for the meaning of a text. Texts with a similar meaning have similar numbers, which is how search by meaning works.</dd>
   <dt>Prompt</dt><dd>The written instructions an AI model gets with each question.</dd>
   <dt>API key</dt><dd>A private code that lets a program use an online service.</dd>
   <dt>Token</dt><dd>A piece of a word. AI services count and charge by tokens. 1,000 tokens is about 750 English words.</dd>
+  <dt>Deploy</dt><dd>To put a program on a host so other people can open it.</dd>
+  <dt>Repository</dt><dd>A project's folder on GitHub, with the history of every change.</dd>
 </dl>
 </section>
 

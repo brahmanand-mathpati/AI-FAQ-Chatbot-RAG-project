@@ -1,0 +1,22 @@
+# Colours and reasons are in DESIGN.md. Only streamlit_app.py uses this file.
+[theme]
+base = "light"
+primaryColor = "#14502c"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#edf6e1"
+textColor = "#10301c"
+linkColor = "#14502c"
+borderColor = "#b4d392"
+yellowBackgroundColor = "#ffce2e"
+font = "'Anek Latin':https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700&display=swap"
+baseFontSize = 17
+baseRadius = "10px"
+headingFontSizes = ["3.25rem", "2.5rem", "2.25rem", "1.25rem", "1.125rem", "1rem"]
+headingFontWeights = [700, 700, 700, 600, 600, 600]
+paddingTop = "1rem"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

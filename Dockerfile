@@ -9,7 +9,8 @@ ENV FORWARDED_ALLOW_IPS=*
 ENV SEARCH_THREADS=1
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+# Streamlit is only for streamlit_app.py, which this image does not run.
+RUN grep -v '^streamlit' requirements.txt > /tmp/requirements.txt && pip install --no-cache-dir -r /tmp/requirements.txt
 
 RUN useradd --create-home --uid 1000 app && chown app /app
 USER app
