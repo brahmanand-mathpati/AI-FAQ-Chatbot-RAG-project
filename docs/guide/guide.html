@@ -93,7 +93,7 @@
 
 <section>
 <h2 id="install">Install it</h2>
-<p>You need a Windows, Mac or Linux computer with about 2 GB of free memory, an internet connection, and 10 to 15 minutes. The steps below are for Windows. The Mac and Linux differences are at the end.</p>
+<p>You need a Windows, Mac or Linux computer with about 1 GB of free memory, an internet connection, and 10 to 15 minutes. The steps below are for Windows. The Mac and Linux differences are at the end.</p>
 
 <ol class="steps">
   <li>
@@ -311,7 +311,7 @@ ADMIN_TOKEN=choose a password for the staff page</pre>
 </ol>
 
 <h3>Putting it online</h3>
-<p>The bot runs on your computer now and is not on the internet. To put it online you need a server with Python 3.12, 2 GB of memory and permanent storage. Set <code>HOST=0.0.0.0</code> and add the keys in the server's settings. Hugging Face, which the brief suggested for free hosting, now asks for a paid plan for this kind of app.</p>
+<p>The bot runs on your computer now and is not on the internet. To put it online, use a host that accepts a <code>Dockerfile</code>, such as Render, and add <code>GROQ_API_KEY</code> and <code>ADMIN_TOKEN</code> in its settings. The bot needs about 400 MB of memory. The steps are in <code>README.md</code>. Free plans forget files added on the staff page. Streamlit's free hosting cannot run this kind of app, and Hugging Face now asks for a paid plan.</p>
 
 <h3>Where things are</h3>
 <table>

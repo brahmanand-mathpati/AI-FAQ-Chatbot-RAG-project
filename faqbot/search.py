@@ -31,11 +31,12 @@ STOP = set(
 
 def _load(kind, name: str):
     """Use the copy on disk when there is one, so starting up does not need the internet."""
+    options = {"cache_dir": str(config.MODEL_CACHE), "threads": config.SEARCH_THREADS}
     try:
-        return kind(name, cache_dir=str(config.MODEL_CACHE), local_files_only=True)
+        return kind(name, **options, local_files_only=True)
     except Exception:
         print(f"Downloading {name} (first run only)")
-        return kind(name, cache_dir=str(config.MODEL_CACHE))
+        return kind(name, **options)
 
 
 def _embedder():
@@ -69,7 +70,8 @@ def build_index() -> dict:
     chunks = to_chunks(docs)
     if not chunks:
         raise ValueError("There are no readable documents to index.")
-    vectors = np.array(list(_embedder().embed([passage(c) for c in chunks])), dtype="float32")
+    # One passage at a time: groups need over 100 MB more memory, which small hosts do not have.
+    vectors = np.array(list(_embedder().embed([passage(c) for c in chunks], batch_size=1)), dtype="float32")
     faiss.normalize_L2(vectors)
     index = faiss.IndexFlatIP(vectors.shape[1])
     index.add(vectors)

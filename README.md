@@ -106,7 +106,28 @@ Groq's free tier costs nothing. On its paid tier, 1,000 questions cost about USD
 
 ## Put it online
 
-Any server with Python 3.12 and 2 GB of memory will do. Set `HOST=0.0.0.0` and the port your host gives you, and add the keys in the host's settings. Behind a proxy, set `FORWARDED_ALLOW_IPS` to the proxy's address so that each visitor gets their own message limit. Uploaded documents and votes are kept on disk, so the host needs permanent storage.
+The `Dockerfile` runs on any host that accepts one, such as Render, Railway, Fly.io or your own server. The bot needs about 400 MB of memory. Streamlit Community Cloud cannot run it, because this is not a Streamlit app.
+
+On [Render](https://dashboard.render.com):
+
+1. Press **New**, then **Web Service**, and connect this repository. Render finds the `Dockerfile` by itself.
+2. Choose the **Free** plan.
+3. Under **Environment Variables**, add `GROQ_API_KEY`, and `ADMIN_TOKEN` if you want the staff page.
+4. Deploy, then open the address Render gives you.
+
+The free plan is small (512 MB and a tenth of a processor). In a test with the same limits, answers took 6 to 7 seconds; with half a processor they took about 1.5. A free service also sleeps after 15 minutes without visitors and takes about a minute to wake up. It also forgets every file added since the last deploy ([their docs](https://render.com/docs/free), checked December 2026). So on a free plan, change documents by putting them in `documents/` and pushing to GitHub, not on the staff page. Votes and saved questions are lost too. A paid plan with a disk keeps them.
+
+To try the container on your own computer:
+
+```
+docker build -t faqbot .
+docker run --env-file .env -p 8000:8000 faqbot
+```
+
+| Setting | In the Dockerfile | Why |
+| --- | --- | --- |
+| `SEARCH_THREADS` | `1` | Small hosts allow a fraction of a processor, where one thread is about ten times faster than many |
+| `FORWARDED_ALLOW_IPS` | `*` | Lets the bot see each visitor's address behind the host's proxy. Without it all visitors share one message limit. If nothing sits in front of the container, set it to `127.0.0.1` |
 
 Hugging Face now asks for a paid plan to create this kind of app ([their docs](https://huggingface.co/docs/hub/spaces-overview), checked December 2026).
 

@@ -71,6 +71,9 @@ ALLOWED_SITES = " ".join(
 EMBED_MODEL = "BAAI/bge-small-en-v1.5"
 RERANK_MODEL = "Xenova/ms-marco-MiniLM-L-6-v2"
 MODEL_CACHE = DATA_DIR / "models"
+# Empty: one thread per processor core. A container sees all cores of its host but may use only a
+# fraction of them, and then many threads are about ten times slower than one.
+SEARCH_THREADS = int(os.getenv("SEARCH_THREADS") or 0) or None
 
 TOP_K = 4
 # Reranker scores, calibrated on tests/calibration.json (never on the acceptance test).

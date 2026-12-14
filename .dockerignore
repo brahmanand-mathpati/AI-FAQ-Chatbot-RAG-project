@@ -1,0 +1,9 @@
+# Only what the bot needs to run goes into the image. Keys never do.
+*
+!requirements.txt
+!business.json
+!documents
+!faqbot
+!prompts
+!web
+**/__pycache__
