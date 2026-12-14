@@ -1,0 +1,18 @@
+{
+  "_note": "Used only to choose the score cut-offs in config.py. Kept apart from the acceptance test so that test stays a fair check.",
+  "answerable": [
+    "price of teeth cleaning", "what time do you close", "is there parking for my car",
+    "how do I get my medical records", "can my brother collect my reports for me", "do you take UPI",
+    "cost of seeing the doctor again after a week", "is Dr Shaikh there on Saturday",
+    "how long does a physio session last", "can I get a sick note",
+    "do you deliver medicines", "where is the clinic", "is the building wheelchair friendly",
+    "how soon will my thyroid report be ready", "can I bring my own consent letter for my nephew"
+  ],
+  "unanswerable": [
+    "do you do eye tests", "is there wifi in the waiting room", "do you sell gift cards",
+    "what is the salary of a nurse at your clinic", "can I bring my dog", "how much is an MRI scan",
+    "do you have a branch in Mumbai", "who founded the clinic", "do you offer hair transplants",
+    "what is the capital of France", "can I pay with bitcoin", "do you do acupuncture",
+    "how much do braces cost", "is there a cafe nearby", "do you have a loyalty card"
+  ]
+}

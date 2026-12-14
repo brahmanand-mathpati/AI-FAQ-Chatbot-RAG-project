@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Staff: documents and results</title>
+<link rel="icon" href="/static/leaf.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="staff-page">
+<header class="top">
+  <p class="brand"><img src="/static/leaf.svg" alt="" width="30" height="30"><span data-name>Staff</span></p>
+  <nav aria-label="Page">
+    <a class="link" href="/">Open the chat</a>
+    <button type="button" class="link" id="sign-out" hidden>Sign out</button>
+  </nav>
+</header>
+<main class="staff">
+  <section id="gate">
+    <h1>Staff sign-in</h1>
+    <p class="lead">Add or replace the documents the bot answers from.</p>
+    <form class="sign-in" id="sign-in">
+      <label for="password">Staff password</label>
+      <input type="password" id="password" autocomplete="current-password" required>
+      <button class="btn" type="submit">Sign in</button>
+      <p class="status bad" id="gate-status" role="alert"></p>
+    </form>
+  </section>
+
+  <div id="panel" hidden>
+    <h1>What the bot knows</h1>
+    <p class="lead">The bot answers only from these files. A file with the same name replaces the old one, and changes go live straight away.</p>
+    <div class="columns">
+      <div class="stack">
+        <section>
+          <h2>Documents</h2>
+          <form class="upload" id="upload">
+            <label for="file" class="hidden">Document to add</label>
+            <input type="file" id="file" accept=".pdf,.docx,.xlsx,.csv,.html,.htm,.md,.txt" required>
+            <button class="btn" type="submit">Add document</button>
+          </form>
+          <p class="status" id="status" role="status"></p>
+          <ul class="files" id="files"></ul>
+          <p class="lead">PDF, Word, web pages, text, or an Excel or CSV sheet with a Question column and an Answer column.</p>
+        </section>
+        <section>
+          <h2>Questions it could not answer</h2>
+          <p class="lead">Only from visitors who agreed to save their questions. Add the answers to a document to teach the bot.</p>
+          <ul class="asked" id="asked"></ul>
+        </section>
+        <section>
+          <h2>Put it on your website</h2>
+          <p class="lead">Paste this line before the closing body tag. First add your website's address to ALLOWED_SITES in the settings file. <a href="/widget-example">See an example page</a></p>
+          <code class="snippet" id="snippet"></code>
+        </section>
+      </div>
+      <div class="stack">
+        <section>
+          <h2>Did this help?</h2>
+          <div id="votes"></div>
+        </section>
+        <section>
+          <h2>Last test</h2>
+          <div id="test"></div>
+        </section>
+        <section>
+          <h2>This month</h2>
+          <dl class="facts" id="usage"></dl>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="/static/staff.js" defer></script>
+</body>
+</html>

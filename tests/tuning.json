@@ -1,0 +1,21 @@
+{
+  "_note": "Used while improving the prompt. Kept apart from acceptance.json, which is only for the final check. The questions ask the bot to compare a customer's own case with a limit, or ask about things the documents never mention.",
+  "questions": [
+    {"q": "I am running 10 minutes late. Will I still be seen?", "must": [["15 minutes", "15-minute"]], "doc": "patient-policies.pdf"},
+    {"q": "I will reach 25 minutes after my appointment time. What happens?", "must": [["rebook", "next patient"]], "doc": "patient-policies.pdf"},
+    {"q": "Can I cancel for free the day before my visit?", "must": [["4 hours"]], "doc": "patient-policies.pdf"},
+    {"q": "I am cancelling 30 minutes before my slot, do I pay anything?", "must": [["200"]], "doc": "patient-policies.pdf"},
+    {"q": "The doctor last saw me 5 months ago. Can you repeat my prescription?", "must": [["3 months"]], "doc": "patient-policies.pdf"},
+    {"q": "My mother is 62. Does she get money off?", "must": [["65"]], "doc": "fees-and-payments.pdf"},
+    {"q": "My dental bill is Rs 8000. Can I split it?", "must": [["10,000", "10000"]], "doc": "fees-and-payments.pdf"},
+    {"q": "I saw the doctor 5 days ago for the same cough. Do I pay again?", "must": [["free"], ["7 days"]], "doc": "fees-and-payments.pdf"},
+    {"q": "I live 8 km away. Can you take my blood at home?", "must": [["5 km"]], "doc": "booking-and-visiting.docx"},
+    {"q": "Can I walk in at 3 pm?", "must": [["12 noon"]], "doc": "booking-and-visiting.docx"},
+    {"q": "Can I buy medicine from you at 8.30 pm?", "must": [["9 pm"]], "doc": "about-the-clinic.html"}
+  ],
+  "traps": [
+    "Do you have a branch in Mumbai?", "Do you send a nurse to look after patients at home?",
+    "Will you send a taxi for my grandmother?", "Do you have a pool for physiotherapy?",
+    "Do you treat animals?", "Can I rent a wheelchair to take home?", "Do you run yoga classes?"
+  ]
+}

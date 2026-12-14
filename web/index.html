@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask Neem Street Clinic</title>
+<meta name="description" content="Ask about fees, opening hours, booking and policies. Every answer shows the document it came from.">
+<meta name="theme-color" content="#d3eab8">
+<link rel="icon" href="/static/leaf.svg" type="image/svg+xml">
+<link rel="preload" href="/static/fonts/anek-full.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-view="home">
+<a class="skip" href="#question">Skip to the question box</a>
+<img class="branch" src="/static/branch.svg" alt="" width="1000" height="1000" fetchpriority="high">
+
+<header class="top" id="top">
+  <p class="brand"><img src="/static/leaf.svg" alt="" width="30" height="30"><span data-name>Neem Street Clinic</span></p>
+  <nav aria-label="Page">
+    <span class="hours" id="hours"></span>
+    <button type="button" class="link" id="show-docs">Documents</button>
+    <button type="button" class="link chat-only" id="clear">New chat</button>
+    <a class="call" data-call href="tel:02055500142">Call 020 5550 0142</a>
+  </nav>
+</header>
+
+<main class="desk" id="main">
+  <section class="talk" id="talk" aria-label="Questions and answers">
+    <div class="hero home-only">
+      <h1>Ask before you visit</h1>
+      <p>Fees, timings, tests and policies, answered from the clinic's own documents.</p>
+    </div>
+
+    <div class="scroll chat-only" id="scroll"><div class="log" id="log" aria-live="polite"></div></div>
+
+    <form class="ask" id="form">
+      <label for="question" class="hidden">Your question</label>
+      <div class="field">
+        <textarea id="question" rows="1" maxlength="400" placeholder="Type your question" autocomplete="off"></textarea>
+        <button type="submit" id="send">Ask</button>
+      </div>
+      <div class="small">
+        <p>You are asking an AI bot, not a person. Please don't share health details. <span class="home-only" data-demo></span></p>
+        <label class="save"><input type="checkbox" id="save"> Save my questions so the clinic can improve its answers</label>
+      </div>
+    </form>
+
+    <div class="home-only start">
+      <h2>People often ask</h2>
+      <ul class="starters" id="starters"></ul>
+    </div>
+  </section>
+
+  <aside class="reader" id="reader" aria-label="Clinic documents">
+    <div class="reader-bar">
+      <button type="button" class="link" id="all-docs" hidden>All documents</button>
+      <p id="reader-title">Clinic documents</p>
+      <button type="button" class="link" id="close-docs">Close</button>
+    </div>
+    <div class="reader-body" id="reader-body" tabindex="-1"></div>
+  </aside>
+</main>
+
+<noscript><p class="noscript">This page needs JavaScript. You can also call the clinic on 020 5550 0142.</p></noscript>
+<script src="/static/chat.js" defer></script>
+</body>
+</html>

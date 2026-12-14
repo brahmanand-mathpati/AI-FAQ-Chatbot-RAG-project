@@ -1,0 +1,76 @@
+@font-face { font-family: "Anek Latin"; src: url("../../web/static/fonts/anek-full.woff2"); font-weight: 100 800; font-stretch: 75% 125%; }
+@font-face { font-family: "Martel"; src: url("../../web/static/fonts/martel-400.woff2"); font-weight: 400; }
+:root { --ink: #10301c; --soft: #456150; --leaf: #d3eab8; --pale: #edf6e1; --line: #b4d392; --deep: #14502c; --marker: #ffce2e; }
+@page {
+  size: A4; margin: 18mm 20mm 19mm;
+  @bottom-left { content: "FAQ chatbot project guide"; font: 400 9pt "Anek Latin"; color: #456150; }
+  @bottom-right { content: counter(page); font: 600 9pt "Anek Latin"; color: #456150; }
+}
+@page :first { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font: 400 10.5pt/1.48 "Anek Latin", sans-serif; color: var(--ink); }
+a { color: var(--deep); text-underline-offset: .18em; }
+p, ul, ol, table, pre, figure, dl { margin: 0 0 10pt; }
+p, li { orphans: 2; widows: 2; text-wrap: pretty; }
+
+.cover { position: relative; height: 297mm; padding: 24mm 20mm 20mm; background: var(--leaf); overflow: hidden; break-after: page; }
+.cover .branch { position: absolute; top: -2mm; right: -104mm; width: 300mm; height: 300mm; }
+.brand { display: flex; align-items: center; gap: 8pt; font-weight: 600; margin: 0 0 40mm; }
+h1 { font-size: 50pt; line-height: .98; font-weight: 750; font-stretch: 94%; letter-spacing: -.03em; margin: 0 0 14pt; max-width: 105mm; }
+.lead { font-size: 14pt; line-height: 1.4; max-width: 92mm; margin-bottom: 18mm; }
+#contents { list-style: none; padding: 0; margin: 0; width: 100mm; }
+#contents a { display: flex; justify-content: space-between; gap: 12pt; padding: 3.5pt 0; text-decoration: none; color: var(--ink); border-bottom: 1px solid #a9cd84; }
+#contents a span { font-weight: 600; }
+.date { position: absolute; left: 20mm; bottom: 16mm; margin: 0; }
+
+h2, h3 { break-after: avoid; line-height: 1.15; }
+h2 { font-size: 25pt; font-weight: 700; letter-spacing: -.02em; margin: 0 0 12pt; }
+section + section h2 { margin-top: 26pt; }
+h3 { font-size: 14pt; font-weight: 650; margin: 18pt 0 6pt; }
+section { break-inside: auto; }
+section.new { break-before: page; }
+section.new h2 { margin-top: 0; }
+.key { font-size: 14pt; line-height: 1.45; margin: 14pt 0; }
+mark { background: var(--marker); color: inherit; padding: 0 .1em; }
+
+table { width: 100%; border-collapse: collapse; line-height: 1.4; }
+th { text-align: left; font-weight: 650; border-bottom: 1.5pt solid var(--deep); padding: 4pt 10pt 4pt 0; vertical-align: bottom; }
+td { padding: 5pt 10pt 5pt 0; border-bottom: .75pt solid var(--line); vertical-align: top; }
+th:last-child, td:last-child { padding-right: 0; }
+tr, figure, pre, .steps > li, dt { break-inside: avoid; }
+thead, tr:first-child, tr:nth-child(2) { break-after: avoid; }
+tr:last-child { break-before: avoid; }
+.keep { break-inside: avoid; }
+td:first-child { width: 33%; font-weight: 500; }
+.tools td { width: 38%; }
+.tools td:first-child { width: 24%; }
+.pairs td:first-child { width: 54%; font-weight: 400; }
+.commands td:first-child { width: 52%; font-weight: 400; }
+td.doc { font-family: "Martel"; font-size: 9.5pt; line-height: 1.65; }
+
+ul, ol { padding-left: 16pt; }
+li { margin-bottom: 4pt; }
+code { font: 9.5pt/1.4 Consolas, monospace; background: var(--pale); padding: .1em .3em; border-radius: 3pt; overflow-wrap: anywhere; }
+pre { font: 9.5pt/1.6 Consolas, monospace; background: var(--pale); padding: 8pt 11pt; border-radius: 5pt; white-space: pre-wrap; overflow-wrap: anywhere; }
+figure img { display: block; width: 100%; height: auto; border: .75pt solid var(--line); border-radius: 5pt; }
+figure.small img { width: 83%; }
+figcaption { color: var(--soft); margin-top: 5pt; }
+
+.steps { list-style: none; padding: 0; counter-reset: step; }
+.steps > li { counter-increment: step; position: relative; padding-left: 28pt; margin-bottom: 12pt; }
+.steps > li::before { content: counter(step); position: absolute; left: 0; top: -2pt; font-size: 19pt; line-height: 1.1; font-weight: 700; color: var(--deep); }
+.steps h3 { margin: 0 0 5pt; }
+
+.flow { list-style: none; padding: 0; counter-reset: flow; margin-top: 12pt; }
+.flow > li { counter-increment: flow; display: grid; grid-template-columns: 22pt 1fr 58mm; gap: 0 10pt; position: relative; margin: 0; padding: 0 0 12pt; break-inside: avoid; }
+.flow > li::before { content: counter(flow); width: 22pt; height: 22pt; border-radius: 50%; background: var(--deep); color: #fff; font-weight: 650; text-align: center; line-height: 22pt; z-index: 1; }
+.flow > li:not(.end)::after { content: ""; position: absolute; left: 10pt; top: 18pt; bottom: -4pt; width: 2pt; background: var(--line); }
+.flow b { font-size: 12pt; line-height: 22pt; }
+.flow p { margin: 0; }
+.flow aside { background: var(--pale); border-radius: 5pt; padding: 6pt 9pt; align-self: start; line-height: 1.4; }
+.flow .end::before { background: var(--marker); color: var(--ink); }
+
+dl { display: grid; grid-template-columns: 30mm 1fr; gap: 5pt 10pt; }
+dt { font-weight: 650; }
+dd { margin: 0; break-inside: avoid; }

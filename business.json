@@ -1,0 +1,53 @@
+{
+  "name": "Neem Street Clinic",
+  "kind": "clinic",
+  "place": "Kothrud, Pune",
+  "phone": "020 5550 0142",
+  "phone_hours": "Monday to Saturday, 8.30 am to 8 pm",
+  "email": "care@neemstreet.example",
+  "emergency": "108",
+  "helpline": { "name": "Tele MANAS", "phone": "14416" },
+  "demo_notice": "Neem Street Clinic is a made-up business for this demo.",
+  "starters": [
+    "How much is a first visit to the doctor?",
+    "Can I walk in without an appointment?",
+    "What happens if I cancel late?",
+    "Do you take cashless insurance?",
+    "When can my child get vaccinated?",
+    "Do I need to fast before a blood test?"
+  ],
+  "advice_reply": "I can't give medical, legal or financial advice. A doctor here can help you with that. Please call the front desk to book a visit.",
+  "timezone": "Asia/Kolkata",
+  "hours": {
+    "mon": [
+      "08:30",
+      "20:00"
+    ],
+    "tue": [
+      "08:30",
+      "20:00"
+    ],
+    "wed": [
+      "08:30",
+      "20:00"
+    ],
+    "thu": [
+      "08:30",
+      "20:00"
+    ],
+    "fri": [
+      "08:30",
+      "20:00"
+    ],
+    "sat": [
+      "08:30",
+      "20:00"
+    ],
+    "sun": null
+  },
+  "closed_dates": [
+    "2027-01-26",
+    "2027-08-15",
+    "2027-10-02"
+  ]
+}
